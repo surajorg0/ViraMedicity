@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Departments — Vira Medicity Superspeciality Hospital</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0b2545;
+            --green: #19856a;
+            --green-dark: #0d5a47;
+            --muted: #6b7280;
+            --bg: #f7fafc;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #213042;
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .topbar {
+            background: #08182a;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 7px 0;
+        }
+
+        .topbar a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+        }
+
+        .topbar .icon {
+            opacity: 0.85;
+            margin-right: 6px;
+        }
+
+        .navbar {
+            background: var(--card);
+            border-bottom: 1px solid rgba(13, 30, 58, 0.04);
+            transition: box-shadow .25s, padding .25s;
+            padding: 0;
+            min-height: 50px;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 6px 20px rgba(10, 20, 40, 0.08);
+        }
+
+        .navbar .navbar-brand {
+            font-weight: 700;
+            color: var(--green);
+            font-size: 1.3rem;
+        }
+
+        .navbar .nav-link {
+            color: #22334a;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 4px 10px;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus,
+        .navbar .nav-link.active {
+            color: var(--green);
+        }
+
+        .navbar .btn {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            border-radius: 25px;
+        }
+
+        .navbar .dropdown-menu {
+            border-radius: 14px;
+            border: none;
+            box-shadow: 0 12px 35px rgba(13, 30, 58, 0.12);
+            padding: 12px;
+            background: #fff;
+            min-width: 240px;
+        }
+
+        .navbar .dropdown-item {
+            font-weight: 600;
+            color: #1b2d46;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+
+        .navbar .dropdown-item:hover,
+        .navbar .dropdown-item:focus {
+            background: rgba(25, 133, 106, 0.1);
+            color: var(--green);
+        }
+
+        @media (min-width: 992px) {
+            .navbar .dropdown:hover .dropdown-menu,
+            .navbar .dropdown:focus-within .dropdown-menu {
+                display: block;
+            }
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, rgba(25, 133, 106, 0.93) 0%, rgba(13, 90, 71, 0.93) 100%), url('src/home.jpeg') center/cover no-repeat;
+            color: white;
+            padding: 110px 0 70px;
+            margin-top: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            max-width: 720px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .quick-nav {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 15px 30px rgba(11, 28, 46, 0.08);
+            margin-top: -40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quick-nav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 10px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(25, 133, 106, 0.08);
+            color: var(--green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .quick-nav a:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        .departments-grid {
+            padding: 90px 0 40px;
+        }
+
+        .dept-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            height: 100%;
+            box-shadow: 0 20px 45px rgba(11, 28, 46, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dept-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(180deg, rgba(25, 133, 106, 0.1), rgba(13, 90, 71, 0.35));
+        }
+
+        .dept-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 55px rgba(11, 28, 46, 0.12);
+        }
+
+        .dept-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(25, 133, 106, 0.12);
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .dept-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .dept-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .dept-tags span {
+            display: inline-block;
+            margin: 6px 6px 0 0;
+            padding: 6px 12px;
+            background: rgba(11, 37, 69, 0.06);
+            color: var(--green);
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .department-detail {
+            padding: 30px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 18px 50px rgba(11, 28, 46, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .department-detail h4 {
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .department-detail p {
+            color: var(--muted);
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+        .department-detail ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .department-detail ul li {
+            padding-left: 28px;
+            position: relative;
+            margin-bottom: 10px;
+            color: #334155;
+        }
+
+        .department-detail ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--green);
+            font-size: 1rem;
+        }
+
+        .cta-strip {
+            background: linear-gradient(135deg, #0b2545 0%, #132d55 100%);
+            border-radius: 20px;
+            padding: 50px;
+            color: white;
+            box-shadow: 0 25px 60px rgba(11, 28, 46, 0.2);
+            margin: 80px 0;
+        }
+
+        .cta-strip h3 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cta-strip p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 25px;
+        }
+
+        .cta-strip .btn {
+            border-radius: 40px;
+            padding: 14px 30px;
+            font-weight: 700;
+        }
+
+        .footer {
+            background: #0d1b2a;
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-column h4 {
+            color: var(--green);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            width: 40px;
+            height: 3px;
+            background: var(--green);
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            border-radius: 5px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--green);
+        }
+
+        .footer-column p {
+            color: #bbb;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-links li a {
+            background: #1b263b;
+            color: #fff;
+            font-size: 1.1rem;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .social-links li a:hover {
+            background: var(--green);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            color: #bbb;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .contact-info i {
+            color: var(--green);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #1b263b;
+            margin-top: 40px;
+            padding-top: 15px;
+        }
+
+        .footer-bottom p {
+            color: #bbb;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        @media (max-width: 991px) {
+            .page-header h1 {
+                font-size: 2.1rem;
+            }
+
+            .dept-card {
+                padding: 30px;
+            }
+
+            .cta-strip {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .page-header {
+                padding: 90px 0 60px;
+            }
+
+            .quick-nav a {
+                margin: 6px 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="container d-flex justify-content-between small">
+            <div>
+                <span class="me-3"><i class="bi bi-geo-alt icon"></i> Jalna, Maharashtra</span>
+                <span><i class="bi bi-envelope icon"></i> Viramedicity@gmail.com</span>
+            </div>
+            <div>
+                <span class="me-3"><i class="bi bi-telephone icon"></i> 9272186477 / 9272180023</span>
+                <a href="https://www.instagram.com/viramedicityjalna?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="ms-2" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container py-3">
+            <a class="navbar-brand" href="index.html#home">
+                <img src="src/logo.png" alt="Vira Medicity" style="width: 210px; height: 50px; object-fit: contain;">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html#about">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link px-3 dropdown-toggle active" href="departments.html" id="deptDropdown"
+                            role="button" data-bs-toggle="dropdown" aria-expanded="false">Departments</a>
+                        <div class="dropdown-menu" aria-labelledby="deptDropdown">
+                            <a class="dropdown-item" href="#ent">ENT &amp; Otolaryngology</a>
+                            <a class="dropdown-item" href="#critical-care">Critical Care &amp; ICU</a>
+                            <a class="dropdown-item" href="#dentistry">Dentistry &amp; Oral Care</a>
+                            <a class="dropdown-item" href="#surgery">General &amp; Laparoscopic Surgery</a>
+                            <a class="dropdown-item" href="#ophthalmology">Ophthalmology</a>
+                            <a class="dropdown-item" href="#orthopedics">Orthopedics &amp; Trauma</a>
+                            <a class="dropdown-item" href="#medicine">Medicine &amp; Diabetology</a>
+                            <a class="dropdown-item" href="#cardiology">Cardiology &amp; Cardiothoracic Care</a>
+                            <a class="dropdown-item" href="#gynecology">Gynecology &amp; IVF</a>
+                            <a class="dropdown-item" href="#pediatrics">Pediatrics &amp; Neonatology</a>
+                            <a class="dropdown-item" href="#radiology">Radiology &amp; Imaging</a>
+                            <a class="dropdown-item" href="#oncology">Oncology &amp; Hematology</a>
+                            <a class="dropdown-item" href="#pathology">Pathology Laboratory</a>
+                            <a class="dropdown-item" href="#psychiatry">Psychiatry &amp; De-addiction</a>
+                            <a class="dropdown-item" href="#dialysis">Dialysis &amp; Nephrology</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link px-3" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="doctor.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html#contact">Contact</a></li>
+                    <li class="nav-item ms-3"><a class="btn btn-sm" href="index.html#contact"
+                            style="background:var(--green); color:#fff; border-radius:50px; padding:8px 20px; font-weight:700">Book
+                            Appointment</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header text-center">
+        <div class="container" data-aos="fade-up">
+            <h1>Centres of Excellence</h1>
+            <p>Every department at Vira Medicity is designed around specialised teams, modern infrastructure and compassionate protocols to deliver comprehensive care under one roof.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="quick-nav d-flex flex-wrap justify-content-center" data-aos="fade-up">
+            <a href="#ent"><i class="bi bi-ear"></i> ENT</a>
+            <a href="#critical-care"><i class="bi bi-activity"></i> Critical Care</a>
+            <a href="#dentistry"><i class="bi bi-tooth"></i> Dentistry</a>
+            <a href="#surgery"><i class="bi bi-scissors"></i> General Surgery</a>
+            <a href="#ophthalmology"><i class="bi bi-eye"></i> Ophthalmology</a>
+            <a href="#orthopedics"><i class="bi bi-bandaid"></i> Orthopedics</a>
+            <a href="#medicine"><i class="bi bi-capsule"></i> Medicine</a>
+            <a href="#cardiology"><i class="bi bi-heart-pulse"></i> Cardiology</a>
+            <a href="#gynecology"><i class="bi bi-gender-female"></i> Gynecology</a>
+            <a href="#pediatrics"><i class="bi bi-motherboard"></i> Pediatrics</a>
+            <a href="#radiology"><i class="bi bi-x-ray"></i> Radiology</a>
+            <a href="#oncology"><i class="bi bi-radiation"></i> Oncology</a>
+            <a href="#pathology"><i class="bi bi-droplet"></i> Pathology</a>
+            <a href="#psychiatry"><i class="bi bi-brain"></i> Psychiatry</a>
+            <a href="#dialysis"><i class="bi bi-droplet-half"></i> Dialysis</a>
+        </div>
+    </div>
+
+    <section class="departments-grid">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="dept-card" id="ent">
+                        <div class="dept-icon"><i class="bi bi-ear"></i></div>
+                        <h3>ENT (Ear, Nose & Throat)</h3>
+                        <p>Comprehensive otolaryngology care for balance, speech, sinus and allergy disorders backed by endoscopy suites, surgical reconstruction and dedicated facial plastic surgery expertise.</p>
+                        <div class="dept-tags">
+                            <span>Endoscopy</span>
+                            <span>Sleep & Breathing Clinics</span>
+                            <span>Cancer Screening</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
+                    <div class="dept-card" id="critical-care">
+                        <div class="dept-icon"><i class="bi bi-activity"></i></div>
+                        <h3>Critical Care & ICU</h3>
+                        <p>Round-the-clock intensivist-led ICUs equipped with central monitoring, next-gen ventilators, isolated infection control rooms and 24×7 emergency coverage for trauma and post-surgical patients.</p>
+                        <div class="dept-tags">
+                            <span>ICU / HDICU</span>
+                            <span>Emergency Response</span>
+                            <span>Central Oxygen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="dept-card" id="dentistry">
+                        <div class="dept-icon"><i class="bi bi-tooth"></i></div>
+                        <h3>Dentistry & Oral Care</h3>
+                        <p>From pediatric dentistry to advanced implantology, our team delivers digital X-ray diagnostics, orthodontics, oral surgeries and dental oncology support under one roof.</p>
+                        <div class="dept-tags">
+                            <span>Implants & Bridges</span>
+                            <span>Orthodontics</span>
+                            <span>Digital Dentistry</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                    <div class="dept-card" id="surgery">
+                        <div class="dept-icon"><i class="bi bi-scissors"></i></div>
+                        <h3>General & Laparoscopic Surgery</h3>
+                        <p>High-precision modular OTs for laparoscopic, cancer and trauma surgeries featuring stitchless techniques, ERCP suites, endoscopy and comprehensive pre/post operative care.</p>
+                        <div class="dept-tags">
+                            <span>Modular OT</span>
+                            <span>Minimal Access</span>
+                            <span>Cancer Surgeries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="dept-card" id="ophthalmology">
+                        <div class="dept-icon"><i class="bi bi-eye"></i></div>
+                        <h3>Ophthalmology</h3>
+                        <p>Advanced diagnostic suites for cataract, glaucoma, retina and pediatric eye care. Services include phaco surgery, retina screening, glaucoma clinics and squint correction.</p>
+                        <div class="dept-tags">
+                            <span>Phaco Surgery</span>
+                            <span>Retina Clinic</span>
+                            <span>Glaucoma Care</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+                    <div class="dept-card" id="orthopedics">
+                        <div class="dept-icon"><i class="bi bi-bandaid"></i></div>
+                        <h3>Orthopedics & Trauma</h3>
+                        <p>24/7 accident and trauma care including joint replacement, spine surgery, rheumatism management and high-frequency C-Arm assisted fracture fixation.</p>
+                        <div class="dept-tags">
+                            <span>Joint Replacement</span>
+                            <span>Spine Surgery</span>
+                            <span>Trauma Unit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="dept-card" id="medicine">
+                        <div class="dept-icon"><i class="bi bi-capsule"></i></div>
+                        <h3>Medicine & Diabetology</h3>
+                        <p>Holistic medical management for diabetes, hypertension, lung, kidney and thyroid illnesses complemented by advanced poisoning, snakebite and ventilator support.</p>
+                        <div class="dept-tags">
+                            <span>CCEBDM Protocols</span>
+                            <span>Critical Monitoring</span>
+                            <span>24/7 Intensivist</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
+                    <div class="dept-card" id="cardiology">
+                        <div class="dept-icon"><i class="bi bi-heart-pulse"></i></div>
+                        <h3>Cardiology & Cardiothoracic Care</h3>
+                        <p>Experienced DM cardiologists and CVTS surgeons offering cardiac diagnostics, interventional cardiology and post-surgical rehabilitation with round-the-clock monitoring.</p>
+                        <div class="dept-tags">
+                            <span>Cardiac ICU</span>
+                            <span>Non-invasive Cardiology</span>
+                            <span>CT Surgery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="dept-card" id="gynecology">
+                        <div class="dept-icon"><i class="bi bi-gender-female"></i></div>
+                        <h3>Gynecology & IVF</h3>
+                        <p>Women’s health services covering IVF, high-risk pregnancy, painless delivery, menstrual health, PCOS clinics and government-approved MTP facilities.</p>
+                        <div class="dept-tags">
+                            <span>IVF & ICSI</span>
+                            <span>High-Risk Delivery</span>
+                            <span>Laparoscopic OBGY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450">
+                    <div class="dept-card" id="pediatrics">
+                        <div class="dept-icon"><i class="bi bi-motherboard"></i></div>
+                        <h3>Pediatrics & Neonatology</h3>
+                        <p>State-of-the-art PICU, NICU and phototherapy units led by super specialist neonatologists ensuring evidence-based care for newborns and children 24×7.</p>
+                        <div class="dept-tags">
+                            <span>NICU</span>
+                            <span>PICU</span>
+                            <span>Vaccination</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="dept-card" id="radiology">
+                        <div class="dept-icon"><i class="bi bi-x-ray"></i></div>
+                        <h3>Radiology & Imaging</h3>
+                        <p>Comprehensive imaging services including 32-slice CT, colour Doppler and 24-hour sonography with expert radiologists delivering precise diagnostics.</p>
+                        <div class="dept-tags">
+                            <span>CT Scan</span>
+                            <span>Sonography</span>
+                            <span>Colour Doppler</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="550">
+                    <div class="dept-card" id="oncology">
+                        <div class="dept-icon"><i class="bi bi-radiation"></i></div>
+                        <h3>Oncology & Hematology</h3>
+                        <p>Oncosurgery, medical oncology, hematology and gastroenterology specialists collaborating for multimodal cancer management including chemotherapy and complex resections.</p>
+                        <div class="dept-tags">
+                            <span>Medical Oncology</span>
+                            <span>Onco Surgery</span>
+                            <span>Hematology</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="department-detail" id="pathology" data-aos="fade-up">
+                <h4>Pathology & Laboratory Services</h4>
+                <p>Round-the-clock diagnostic support covering histopathology, biochemistry, cytology, serology, hematology and microbiology handled by expert consultants for quick turnaround times.</p>
+                <ul>
+                    <li>24-hour laboratory staffed by experienced pathologists and technologists</li>
+                    <li>Blood transfusion services supervised by certified BTO</li>
+                    <li>Advanced automation ensuring accuracy and reliability of reports</li>
+                </ul>
+            </div>
+
+            <div class="department-detail" id="psychiatry" data-aos="fade-up">
+                <h4>Psychiatry & De-addiction</h4>
+                <p>Holistic mental health programmes for depression, anxiety, suicidal thoughts, de-addiction, sexual wellness and child psychiatry reinforced by counselling and rehabilitation support.</p>
+                <ul>
+                    <li>Customised de-addiction roadmaps with family counselling</li>
+                    <li>Comprehensive treatment for mood, psychotic and anxiety disorders</li>
+                    <li>Community awareness initiatives to destigmatise mental health</li>
+                </ul>
+            </div>
+
+            <div class="department-detail" id="dialysis" data-aos="fade-up">
+                <h4>Dialysis & Nephrology</h4>
+                <p>Specialised nephrology team managing chronic kidney disease, acute renal failure and transplant workups with hemodialysis and automated peritoneal dialysis services.</p>
+                <ul>
+                    <li>State-of-the-art dialysis stations with infection control protocols</li>
+                    <li>DM nephrologists monitoring long-term renal health</li>
+                    <li>Dietary and counselling support for renal patients</li>
+                </ul>
+            </div>
+
+            <div class="department-detail" data-aos="fade-up">
+                <h4>Additional Specialties</h4>
+                <p>Vira Medicity also houses superspeciality clinics in neurosurgery, neurology, gastroenterology, urosurgery, physiotherapy, hematology and more — ensuring multidisciplinary collaboration for complex medical needs.</p>
+                <ul>
+                    <li>Dedicated neurosurgery team for cranial and spine procedures</li>
+                    <li>Gastroenterology and hepatology services with endoscopic interventions</li>
+                    <li>Sports and orthopedic physiotherapy with fellowship-trained experts</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" data-aos="fade-up">
+        <div class="cta-strip text-center text-md-start">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3>Need Help Choosing the Right Department?</h3>
+                    <p>Call our care coordination desk — we will guide you to the right specialist, schedule diagnostics and plan your visit seamlessly.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <a href="tel:9272186477" class="btn btn-light text-success fw-bold"><i class="bi bi-telephone"></i> 9272186477</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h4><i class="bi bi-heart-pulse-fill"></i> Vira Medicity</h4>
+                <p>
+                    Leading healthcare facility providing comprehensive medical services with modern infrastructure and
+                    experienced doctors in Jalna, Maharashtra.
+                </p>
+                <ul class="social-links list-inline">
+                    <li class="list-inline-item"><a href="https://www.instagram.com/viramedicityjalna?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener"><i
+                                class="bi bi-instagram"></i></a></li>
+                    <li class="list-inline-item"><a href="#"><i class="bi bi-youtube"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="departments.html">Departments</a></li>
+                    <li><a href="service.html">Our Services</a></li>
+                    <li><a href="doctor.html">Doctors</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Specialities</h4>
+                <ul>
+                    <li><a href="#cardiology">Cardiology</a></li>
+                    <li><a href="#orthopedics">Orthopedics</a></li>
+                    <li><a href="#gynecology">Gynecology</a></li>
+                    <li><a href="#oncology">Oncology</a></li>
+                    <li><a href="#pediatrics">Pediatrics</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="bi bi-geo-alt-fill"></i> <a href="https://maps.app.goo.gl/pCD7SHpgGTfsa7Vy6" class="text-white text-decoration-none" target="_blank" rel="noopener">Beside Krushn Kunja Residency, Mantha Bypass, Jalna 431203</a></li>
+                    <li><i class="bi bi-telephone-fill"></i> 9272186477 / 9272180023</li>
+                    <li><i class="bi bi-envelope-fill"></i> Viramedicity@gmail.com</li>
+                    <li><i class="bi bi-clock-fill"></i> Emergency: 24/7 Available</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Vira Medicity Hospital. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true });
+
+        const nav = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
+

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gallery — Vira Medicity Superspeciality Hospital</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0b2545;
+            --green: #19856a;
+            --green-dark: #0d5a47;
+            --muted: #6b7280;
+            --bg: #f7fafc;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color: #213042;
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .topbar {
+            background: #08182a;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 7px 0;
+        }
+
+        .topbar a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+        }
+
+        .topbar .icon {
+            opacity: 0.85;
+            margin-right: 6px;
+        }
+
+        .navbar {
+            background: var(--card);
+            border-bottom: 1px solid rgba(13, 30, 58, 0.04);
+            transition: box-shadow .25s, padding .25s;
+            padding: 0;
+            min-height: 50px;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 6px 20px rgba(10, 20, 40, 0.08);
+        }
+
+        .navbar .navbar-brand {
+            font-weight: 700;
+            color: var(--green);
+            font-size: 1.3rem;
+        }
+
+        .navbar .nav-link {
+            color: #22334a;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 4px 10px;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus,
+        .navbar .nav-link.active {
+            color: var(--green);
+        }
+
+        .navbar .btn {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            border-radius: 25px;
+        }
+
+        .navbar .dropdown-menu {
+            border-radius: 14px;
+            border: none;
+            box-shadow: 0 12px 35px rgba(13, 30, 58, 0.12);
+            padding: 12px;
+            background: #fff;
+            min-width: 240px;
+        }
+
+        .navbar .dropdown-item {
+            font-weight: 600;
+            color: #1b2d46;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+
+        .navbar .dropdown-item:hover,
+        .navbar .dropdown-item:focus {
+            background: rgba(25, 133, 106, 0.1);
+            color: var(--green);
+        }
+
+        @media (min-width: 992px) {
+            .navbar .dropdown:hover .dropdown-menu,
+            .navbar .dropdown:focus-within .dropdown-menu {
+                display: block;
+            }
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, rgba(25, 133, 106, 0.85) 0%, rgba(13, 90, 71, 0.85) 100%), url('src/hospital/Hospital%20Front%20Side..jpeg') center/cover no-repeat;
+            color: white;
+            padding: 110px 0 70px;
+            margin-top: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .gallery-page {
+            padding: 80px 0;
+            background: var(--bg);
+        }
+
+        .gallery-page h2 {
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        }
+
+        .gallery-item {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(11, 28, 46, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(11, 28, 46, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-item figcaption {
+            padding: 16px 18px;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            background: #0d1b2a;
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-column h4 {
+            color: var(--green);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            width: 40px;
+            height: 3px;
+            background: var(--green);
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            border-radius: 5px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--green);
+        }
+
+        .footer-column p {
+            color: #bbb;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-links li a {
+            background: #1b263b;
+            color: #fff;
+            font-size: 1.1rem;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .social-links li a:hover {
+            background: var(--green);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            color: #bbb;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .contact-info i {
+            color: var(--green);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #1b263b;
+            margin-top: 40px;
+            padding-top: 15px;
+        }
+
+        .footer-bottom p {
+            color: #bbb;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        @media (max-width: 575px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="container d-flex justify-content-between small">
+            <div>
+                <span class="me-3"><i class="bi bi-geo-alt icon"></i> Jalna, Maharashtra</span>
+                <span><i class="bi bi-envelope icon"></i> Viramedicity@gmail.com</span>
+            </div>
+            <div>
+                <span class="me-3"><i class="bi bi-telephone icon"></i> 9272186477 / 9272180023</span>
+                <a href="https://www.instagram.com/viramedicityjalna?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="ms-2" target="_blank" rel="noopener">
+                    <i class="bi bi-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container py-3">
+            <a class="navbar-brand" href="index.html#home">
+                <img src="src/logo.png" alt="Vira Medicity" style="width: 210px; height: 50px; object-fit: contain;">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html#about">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link px-3 dropdown-toggle" href="departments.html" id="deptDropdown"
+                            role="button" data-bs-toggle="dropdown" aria-expanded="false">Departments</a>
+                        <div class="dropdown-menu" aria-labelledby="deptDropdown">
+                            <a class="dropdown-item" href="departments.html#ent">ENT &amp; Otolaryngology</a>
+                            <a class="dropdown-item" href="departments.html#critical-care">Critical Care &amp; ICU</a>
+                            <a class="dropdown-item" href="departments.html#dentistry">Dentistry &amp; Oral Care</a>
+                            <a class="dropdown-item" href="departments.html#surgery">General &amp; Laparoscopic Surgery</a>
+                            <a class="dropdown-item" href="departments.html#ophthalmology">Ophthalmology</a>
+                            <a class="dropdown-item" href="departments.html#orthopedics">Orthopedics &amp; Trauma</a>
+                            <a class="dropdown-item" href="departments.html#medicine">Medicine &amp; Diabetology</a>
+                            <a class="dropdown-item" href="departments.html#cardiology">Cardiology &amp; Cardiothoracic Care</a>
+                            <a class="dropdown-item" href="departments.html#gynecology">Gynecology &amp; IVF</a>
+                            <a class="dropdown-item" href="departments.html#pediatrics">Pediatrics &amp; Neonatology</a>
+                            <a class="dropdown-item" href="departments.html#radiology">Radiology &amp; Imaging</a>
+                            <a class="dropdown-item" href="departments.html#oncology">Oncology &amp; Hematology</a>
+                            <a class="dropdown-item" href="departments.html#pathology">Pathology Laboratory</a>
+                            <a class="dropdown-item" href="departments.html#psychiatry">Psychiatry &amp; De-addiction</a>
+                            <a class="dropdown-item" href="departments.html#dialysis">Dialysis &amp; Nephrology</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link px-3" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="doctor.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 active" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html#contact">Contact</a></li>
+                    <li class="nav-item ms-3"><a class="btn btn-sm" href="index.html#contact"
+                            style="background:var(--green); color:#fff; border-radius:50px; padding:8px 20px; font-weight:700">Book
+                            Appointment</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header text-center">
+        <div class="container" data-aos="fade-up">
+            <h1>Hospital Gallery</h1>
+            <p>Explore our world-class infrastructure, patient-friendly spaces, and advanced clinical facilities captured across the Vira Medicity superspeciality campus.</p>
+        </div>
+    </section>
+
+    <section class="gallery-page">
+        <div class="container" data-aos="fade-up">
+            <h2>Spaces &amp; Facilities</h2>
+            <div class="gallery-grid">
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+                    <img src="src/hospital/Hospital%20Front%20Side..jpeg" alt="Hospital front elevation" loading="lazy">
+                    <figcaption>Main Hospital Facade</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="50">
+                    <img src="src/hospital/ENTERENCE1.jpeg" alt="Main entrance view" loading="lazy">
+                    <figcaption>Grand Main Entrance</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="src/hospital/ENTERENCE.jpeg" alt="Reception entrance" loading="lazy">
+                    <figcaption>Reception Lobby Entry</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="150">
+                    <img src="src/hospital/waiting%20area.jpeg" alt="Waiting area seating" loading="lazy">
+                    <figcaption>Spacious Waiting Area</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="src/hospital/WAITING%20ROOM.jpeg" alt="Waiting room interior" loading="lazy">
+                    <figcaption>Comfort Seating Lounge</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="250">
+                    <img src="src/hospital/CT%20scan.jpeg" alt="CT scan room" loading="lazy">
+                    <figcaption>Advanced CT Scan Suite</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                    <img src="src/hospital/PATHOLOGY%20LAB.jpeg" alt="Pathology lab" loading="lazy">
+                    <figcaption>Pathology &amp; Diagnostics Lab</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="350">
+                    <img src="src/hospital/4%20ICU.jpeg" alt="ICU beds" loading="lazy">
+                    <figcaption>ICU Critical Care Unit</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+                    <img src="src/hospital/5%20NICU.jpeg" alt="NICU beds" loading="lazy">
+                    <figcaption>Neonatal Intensive Care</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="450">
+                    <img src="src/hospital/Opthalm%20OT.jpeg" alt="Ophthalmology OT" loading="lazy">
+                    <figcaption>Ophthalmic Operating Theatre</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+                    <img src="src/hospital/3.jpeg" alt="Hospital corridor" loading="lazy">
+                    <figcaption>Modern Patient Corridor</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="50">
+                    <img src="src/hospital/2.jpeg" alt="Lift lobby" loading="lazy">
+                    <figcaption>Lift Lobby &amp; Foyer</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="src/hospital/1.jpeg" alt="Lobby ceiling" loading="lazy">
+                    <figcaption>Hospital Atrium Ceiling</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="150">
+                    <img src="src/hospital/6.jpeg" alt="Consultation hallway" loading="lazy">
+                    <figcaption>Consultation Wing</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="src/hospital/7.jpeg" alt="Patient hallway" loading="lazy">
+                    <figcaption>Well-Lit Patient Corridor</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="250">
+                    <img src="src/hospital/8.jpeg" alt="Waiting lounge" loading="lazy">
+                    <figcaption>Family Waiting Lounge</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                    <img src="src/hospital/9.jpeg" alt="Consult room exterior" loading="lazy">
+                    <figcaption>Consultation Block</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="350">
+                    <img src="src/hospital/10.jpeg" alt="Hospital corridor art" loading="lazy">
+                    <figcaption>Art-Enhanced Passage</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+                    <img src="src/hospital/11.jpeg" alt="Corridor signage" loading="lazy">
+                    <figcaption>Guided Corridor Signage</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="450">
+                    <img src="src/hospital/12.jpeg" alt="Hallway view" loading="lazy">
+                    <figcaption>Premium Hallway Finish</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+                    <img src="src/hospital/13.jpeg" alt="OPD corridor" loading="lazy">
+                    <figcaption>OPD Access Corridor</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="50">
+                    <img src="src/hospital/14.jpeg" alt="Consult chambers" loading="lazy">
+                    <figcaption>Dedicated Consult Chambers</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="src/hospital/15.jpeg" alt="Reception desk" loading="lazy">
+                    <figcaption>Concierge Reception Desk</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="150">
+                    <img src="src/hospital/16.jpeg" alt="Patient seating area" loading="lazy">
+                    <figcaption>Patient Lounge Area</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="src/hospital/17.jpeg" alt="Interior mural" loading="lazy">
+                    <figcaption>Cultural Art Installation</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                    <img src="src/hospital/waiting%20area.jpeg" alt="Lobby seating" loading="lazy">
+                    <figcaption>Lobby Seating Pods</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="350">
+                    <img src="src/hospital/Hospital%20Photos%20%20%281%29.jpg" alt="Hospital photo 1" loading="lazy">
+                    <figcaption>State-of-the-Art OT</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+                    <img src="src/hospital/Hospital%20Photos%20%20%282%29.jpg" alt="Hospital photo 2" loading="lazy">
+                    <figcaption>Recovery Bed Unit</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="450">
+                    <img src="src/hospital/Hospital%20Photos%20%20%287%29.jpg" alt="Hospital photo 7" loading="lazy">
+                    <figcaption>Deluxe Inpatient Room</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+                    <img src="src/hospital/Hospital%20Photos%20%20%288%29.jpg" alt="Hospital photo 8" loading="lazy">
+                    <figcaption>Executive Lounge Area</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="50">
+                    <img src="src/hospital/Hospital%20Photos%20%20%289%29.jpg" alt="Hospital photo 9" loading="lazy">
+                    <figcaption>Dedicated Consultation Space</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <img src="src/hospital/Hospital%20Photos%20%20%2810%29.jpg" alt="Hospital photo 10" loading="lazy">
+                    <figcaption>Diagnostic Lab Interior</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="150">
+                    <img src="src/hospital/Hospital%20Photos%20%20%2811%29.jpg" alt="Hospital photo 11" loading="lazy">
+                    <figcaption>Neonatal Monitoring Bay</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <img src="src/hospital/Hospital%20Photos%20%20%2814%29.jpg" alt="Hospital photo 14" loading="lazy">
+                    <figcaption>Critical Care Monitors</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="250">
+                    <img src="src/hospital/Hospital%20Photos%20%20%2815%29.jpg" alt="Hospital photo 15" loading="lazy">
+                    <figcaption>Isolation Care Setup</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                    <img src="src/hospital/Hospital%20Photos%20%20%2816%29.jpg" alt="Hospital photo 16" loading="lazy">
+                    <figcaption>Advanced Ventilator Units</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="350">
+                    <img src="src/hospital/Hospital%20Photos%20%20%2819%29.jpg" alt="Hospital photo 19" loading="lazy">
+                    <figcaption>Hydraulic OT Table</figcaption>
+                </figure>
+                <figure class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+                    <img src="src/hospital/Hospital%20Photos%20%20%2820%29.jpg" alt="Hospital photo 20" loading="lazy">
+                    <figcaption>Post-Operative Recovery</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h4><i class="bi bi-heart-pulse-fill"></i> Vira Medicity</h4>
+                <p>
+                    Leading healthcare facility providing comprehensive medical services with modern infrastructure and
+                    experienced doctors in Jalna, Maharashtra.
+                </p>
+                <ul class="social-links list-inline">
+                    <li class="list-inline-item"><a href="https://www.instagram.com/viramedicityjalna?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener"><i
+                                class="bi bi-instagram"></i></a></li>
+                    <li class="list-inline-item"><a href="#"><i class="bi bi-youtube"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="departments.html">Departments</a></li>
+                    <li><a href="service.html">Our Services</a></li>
+                    <li><a href="doctor.html">Doctors</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Specialities</h4>
+                <ul>
+                    <li><a href="departments.html#cardiology">Cardiology</a></li>
+                    <li><a href="departments.html#orthopedics">Orthopedics</a></li>
+                    <li><a href="departments.html#gynecology">Gynecology</a></li>
+                    <li><a href="departments.html#oncology">Oncology</a></li>
+                    <li><a href="departments.html#pediatrics">Pediatrics</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="bi bi-geo-alt-fill"></i> <a href="https://maps.app.goo.gl/pCD7SHpgGTfsa7Vy6" class="text-white text-decoration-none" target="_blank" rel="noopener">Beside Krushn Kunja Residency, Mantha Bypass, Jalna 431203</a></li>
+                    <li><i class="bi bi-telephone-fill"></i> 9272186477 / 9272180023</li>
+                    <li><i class="bi bi-envelope-fill"></i> Viramedicity@gmail.com</li>
+                    <li><i class="bi bi-clock-fill"></i> Emergency: 24/7 Available</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Vira Medicity Hospital. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true });
+
+        const nav = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
+
