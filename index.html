@@ -365,17 +365,22 @@
             overflow: hidden;
             position: relative;
             background: #e4f2ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
         }
 
         .doctor-image img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center;
             transition: transform 0.5s ease;
         }
 
         .doctor-card:hover .doctor-image img {
-            transform: scale(1.07);
+            transform: scale(1.05);
         }
 
         .doctor-info {
